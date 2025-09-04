@@ -1,0 +1,30 @@
+{
+    "name": "@masterchief01/reactor",
+    "version": "1.1.0",
+    "author": "Pranjal Walia <pranjalwalia77@gmail.com>",
+    "license": "MIT",
+    "publishConfig": {
+        "access": "public"
+    },
+    "bin": {
+        "reactor": "dist/index.js"
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "start": "tsc --watch --preserveWatchOutput",
+        "prepublishOnly": "esbuild src/index.ts --platform=node --outfile=dist/index.js --bundle --minify --define:process.env.NODE_ENV=\\\"production\\\""
+    },
+    "keywords": [],
+    "dependencies": {
+        "@masterchief01/client": "^1.0.8",
+        "@masterchief01/daemon": "^1.0.8",
+        "commander": "^9.3.0"
+    },
+    "devDependencies": {
+        "@types/node": "^18.0.0",
+        "esbuild": "0.8.43",
+        "typescript": "^4.7.4"
+    }
+}
